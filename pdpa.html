@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDPA Consent</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; padding-top: 50px; }
+        button { background-color: #00B900; color: white; border: none; padding: 15px 30px; font-size: 18px; border-radius: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h2>ข้อตกลงความเป็นส่วนตัว</h2>
+    <p>กรุณากดยอมรับเงื่อนไขเพื่อเริ่มต้นใช้งานระบบ</p>
+    
+    <button onclick="acceptPDPA()">ฉันยอมรับเงื่อนไข</button>
+
+    <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+    <script>
+        async function acceptPDPA() {
+            await liff.init({ liffId: "ใส่_LIFF_ID_ของคุณ_ตรงนี้" }); //
+            if (!liff.isLoggedIn()) { liff.login(); return; }
+            const profile = await liff.getProfile();
+
+            // ส่งข้อมูลไปที่ Make.com (ลิงก์สีม่วงที่คุณก๊อปปี้มา)
+            await fetch("https://hook.eu1.make.com/k2xvgwy2tngg73lsj9wgudp7k14s...", { //
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ userId: profile.userId }) //
+            });
+
+            alert("ยินยอมสำเร็จ! เมนูของคุณจะเปลี่ยนไปในทันที");
+            liff.closeWindow(); // ปิดหน้าจออัตโนมัติ
+        }
+    </script>
+</body>
+</html>
